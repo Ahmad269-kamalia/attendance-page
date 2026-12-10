@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | School ERP</title>
+    <link rel="stylesheet" href="../CSS/attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h2>School ERP</h2>
+            <p>Smart Education Management</p>
+        </div>
+
+        <div class="student-profile">
+            <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+            <h3 id="studentName">Student Name</h3>
+            <p id="studentClass">Class Information</p>
+        </div>
+
+        <nav class="navigation">
+            <a href="student-dashboard.html"><i class="fa-solid fa-border-all"></i> Dashboard</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a href="attendance.html" class="active"><i class="fa-regular fa-calendar-check"></i> My Attendance</a>
+            <a href="result.html"><i class="fa-solid fa-trophy"></i> My Result</a>
+            <a href="timetable.html"><i class="fa-solid fa-clock"></i> Time Table</a>
+            <a href="notifications.html"><i class="fa-solid fa-bell"></i> Notifications</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <p>© 2026 School ERP</p>
+            <small>Smart Education Management</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+
+            <div class="welcome">
+                <span>Welcome Back,</span>
+                <h2 id="welcomeName">Student</h2>
+            </div>
+
+            <div class="top-actions">
+                <div class="class-badge"><i class="fa-solid fa-graduation-cap"></i> <span id="topClass">Student</span></div>
+                <div class="month-top">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="topMonth">Month</span>
+                </div>
+                <button class="notification-btn"><i class="fa-regular fa-bell"></i></button>
+                <div class="top-avatar"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </header>
+
+        <section class="page-banner">
+            <div>
+                <h1><i class="fa-regular fa-calendar-check"></i> My Attendance</h1>
+                <p>Track your attendance record and subject-wise progress</p>
+            </div>
+            <i class="fa-solid fa-graduation-cap banner-decoration"></i>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card present-card">
+                <div class="stat-icon"><i class="fa-solid fa-check"></i></div>
+                <div><p>Present Days</p><h2 id="presentCount">0</h2></div>
+            </div>
+
+            <div class="stat-card absent-card">
+                <div class="stat-icon"><i class="fa-solid fa-xmark"></i></div>
+                <div><p>Absent Days</p><h2 id="absentCount">0</h2></div>
+            </div>
+
+            <div class="stat-card late-card">
+                <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                <div><p>Late Days</p><h2 id="lateCount">0</h2></div>
+            </div>
+
+            <div class="stat-card rate-card">
+                <div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <div><p>Attendance Rate</p><h2 id="attendanceRate">0%</h2></div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="left-column">
+
+                <div class="panel subject-panel">
+                    <div class="panel-heading blue-heading">
+                        <h3><i class="fa-solid fa-book-open"></i> Subject-wise Attendance</h3>
+                        <select id="subjectFilter">
+                            <option value="all">All Subjects</option>
+                        </select>
+                    </div>
+
+                    <div class="subject-tabs" id="subjectTabs">
+                        <button class="subject-tab active" data-subject="all">All Subjects</button>
+                    </div>
+
+                    <div class="attendance-analysis">
+                        <div class="donut-wrap">
+                            <div class="donut" id="attendanceDonut">
+                                <div class="donut-center">
+                                    <h2 id="donutRate">0%</h2>
+                                    <span>Overall</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analysis-details">
+                            <div><span class="legend-dot green"></span><span>Present</span><strong id="analysisPresent">0</strong></div>
+                            <div><span class="legend-dot red"></span><span>Absent</span><strong id="analysisAbsent">0</strong></div>
+                            <div><span class="legend-dot orange"></span><span>Late</span><strong id="analysisLate">0</strong></div>
+                            <div><span class="legend-dot navy"></span><span>Total Classes</span><strong id="totalClasses">0</strong></div>
+                        </div>
+
+                        <div class="performance-box">
+                            <i class="fa-solid fa-trophy"></i>
+                            <h3 id="performanceTitle">Your Performance</h3>
+                            <p id="performanceText">Your attendance summary will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel records-panel">
+                    <div class="panel-heading blue-heading">
+                        <h3><i class="fa-solid fa-file-lines"></i> Attendance Records</h3>
+                        <select id="recordFilter">
+                            <option value="all">All Subjects</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTable">
+                                <tr><td colspan="4" class="empty-state">Loading attendance...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="right-column">
+
+                <div class="panel calendar-panel">
+                    <div class="panel-heading blue-heading">
+                        <h3><i class="fa-regular fa-calendar"></i> Monthly Attendance</h3>
+                    </div>
+
+                    <div class="calendar-navigation">
+                        <button id="prevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+                        <h3 id="calendarMonth">Month Year</h3>
+                        <button id="nextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendar">
+                        <div class="day-name">Sun</div>
+                        <div class="day-name">Mon</div>
+                        <div class="day-name">Tue</div>
+                        <div class="day-name">Wed</div>
+                        <div class="day-name">Thu</div>
+                        <div class="day-name">Fri</div>
+                        <div class="day-name">Sat</div>
+                    </div>
+
+                    <div class="calendar-legend">
+                        <span><i class="legend-dot green"></i> Present</span>
+                        <span><i class="legend-dot red"></i> Absent</span>
+                        <span><i class="legend-dot orange"></i> Late</span>
+                        <span><i class="legend-dot gray"></i> Holiday</span>
+                    </div>
+                </div>
+
+                <div class="panel summary-panel">
+                    <div class="panel-heading">
+                        <h3><i class="fa-solid fa-chart-column"></i> Attendance Summary</h3>
+                    </div>
+                    <div id="subjectSummary" class="summary-list"></div>
+                </div>
+
+                <div class="warning-box" id="warningBox">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <div>
+                        <h4>Attendance Alert</h4>
+                        <p id="warningText">Your attendance status will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../JS/attendance.js"></script>
+</body>
+</html>
